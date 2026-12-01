@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  
+  <style>
+    :root {
+      --bg: #1f242d;
+      --text: #ffffff;
+      --accent: #62e7fb;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #0f1218;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .page {
+      width: 100%;
+      min-height: calc(100vh - 16px);
+      background: var(--bg);
+      border-radius: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* soft teal glow at the bottom edge */
+    .page::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 40%;
+      background: radial-gradient(ellipse at 50% 120%, rgba(98, 231, 251, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 9%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    nav a {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 2.2rem;
+      transition: color 0.3s;
+    }
+
+    nav a:hover,
+    nav a.active { color: var(--accent); }
+
+    /* ---------- Hero ---------- */
+    .home {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+      padding: 4rem 9% 5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .home-content { max-width: 560px; }
+
+    .home-content h3 {
+      font-size: 2rem;
+      font-weight: 600;
+    }
+
+    .home-content h1 {
+      font-size: 3.4rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0.2rem 0;
+    }
+
+    .home-content h3 span { color: var(--accent); }
+
+    .home-content p {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin: 1.6rem 0 2rem;
+    }
+
+    .social {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .social a {
+      width: 2.6rem;
+      height: 2.6rem;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 1.05rem;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .social a:hover {
+      background: var(--accent);
+      color: var(--bg);
+      box-shadow: 0 0 14px var(--accent);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 1.9rem;
+      background: var(--accent);
+      color: var(--bg);
+      border-radius: 40px;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      box-shadow: 0 0 18px var(--accent);
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+
+    .btn:hover {
+      box-shadow: 0 0 32px var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* ---------- Hexagon image ---------- */
+    .home-img {
+      filter: drop-shadow(0 0 22px rgba(98, 231, 251, 0.75));
+      flex-shrink: 0;
+    }
+
+    .hexagon {
+      width: 320px;
+      height: 360px;
+      background: var(--accent);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hexagon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 991px) {
+      header { padding: 20px 5%; }
+      .home { padding: 3rem 5% 4rem; }
+      .home-content h1 { font-size: 2.8rem; }
+    }
+
+    @media (max-width: 768px) {
+      nav a { margin-left: 1rem; font-size: 0.9rem; }
+      .home {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      .social { justify-content: center; }
+      .hexagon { width: 260px; height: 295px; }
+      .home-content h3 { font-size: 1.5rem; }
+      .home-content h1 { font-size: 2.4rem; }
+    }
+
+    @media (max-width: 520px) {
+      header { flex-direction: column; gap: 0.8rem; }
+      nav a { margin: 0 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a href="#home" class="logo">Portfolio.</a>
+      <nav>
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="home" id="home">
+      <div class="home-content">
+        <h3>Hello, It's Me</h3>
+        <h1>Lerasi Barry</h1>
+        <h3>And I'm a <span>Frontend Developer</span></h3>
+        <p>
+          Passionate about crafting simple beautiful interface<br>
+          And turning ideas into fasr, modern and user-friendly web experiences.
+        </p>
+
+        <div class="social">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+
+        <a href="#" class="btn">Download CV</a>
+      </div>
+
+      <div class="home-img">
+        <div class="hexagon">
+          <!-- Replace "profile.jpg" with your own photo (transparent or plain background works best) -->
+          <img src="barrypic2.jpeg" alt="Barry_Picture" />
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
